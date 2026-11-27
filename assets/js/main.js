@@ -1,5 +1,15 @@
 // Needock - ナビゲーション（モバイルメニュー開閉／企業情報サブメニュー）、見出しのタイプライター
 (function () {
+  // ファイルを直接開いた場合（file://）は、フォルダ止まりのリンクに index.html を補う
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^(https?:|mailto:|#)/.test(h)) return;
+      var m = h.match(/^([^#]*\/|\.\/?)?(#.*)?$/);
+      if (m && (m[1] || '') !== '' ) a.setAttribute('href', m[1].replace(/\/?$/, '/') + 'index.html' + (m[2] || ''));
+    });
+  }
+
   var btn = document.querySelector('.nav-toggle');
   var nav = document.getElementById('global-nav');
   var subs = document.querySelectorAll('.has-sub');
