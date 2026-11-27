@@ -259,6 +259,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* 見出しの文字の上下の余白を揃える：h1の行間（下側）を打ち消し、上のラベル内の余白（8px）に合わせる */
 .page-hero h1:last-child { margin-bottom: calc(8px - .25em); }
 .page-hero p { margin: 0; color: var(--muted); }
+/* 写真付き（会社概要）：写真＋うすいグレーの半透明、文字は白 */
+.page-hero--photo { position: relative; overflow: hidden; background: #6b7280; border-bottom: 0; color: #fff; }
+.page-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.page-hero--photo::after { content: ""; position: absolute; inset: 0; background: rgba(40, 44, 52, .35); }
+.page-hero--photo .container { position: relative; z-index: 1; }
+.page-hero--photo h1 { color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
+.page-hero--photo .eyebrow { color: #fff; border-left-color: #fff; }
 
 /* ---------- 6. Components ---------- */
 /* 事業カード（トップ：写真・タイトル・補足を3列） */
