@@ -121,6 +121,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav a:hover,
 .nav-parent:hover { color: var(--text); text-decoration: none; }
 .nav-parent { background: none; border: 0; cursor: pointer; }
+.nav a, .nav-parent, .nav-toggle { -webkit-tap-highlight-color: transparent; } /* タップ時の青い点滅を出さない */
 .nav-parent svg { width: 12px; height: 12px; transition: transform .2s; }
 .nav-parent[aria-expanded="true"] svg { transform: rotate(180deg); }
 
@@ -204,17 +205,21 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* スマホ：ハンバーガーで開閉、サブメニューはアコーディオン */
 @media (max-width: 760px) {
   .nav-toggle { display: inline-flex; }
+  /* メニューはヘッダーの下を画面いっぱいの白で覆う */
   .nav {
     display: none;
-    position: absolute; top: var(--header-h); left: 0; right: 0;
-    background: var(--bg-2); border-bottom: 1px solid var(--border);
+    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+    background: #fff;
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .nav.is-open { display: block; }
   .nav-list { flex-direction: column; align-items: stretch; gap: 4px; padding: 12px 20px 20px; }
-  .nav a, .nav-parent { width: 100%; padding: 12px 14px; }
+  .nav a, .nav-parent { width: 100%; padding: 16px 14px; font-size: 1.2rem; font-weight: 600; color: var(--text); }
+  .nav-parent svg { width: 16px; height: 16px; }
   .nav-parent { justify-content: space-between; text-align: left; }
   .sub-menu { margin-left: 14px; padding: 0 0 4px 16px; border-left: 2px solid var(--border); }
-  .sub-menu a { color: var(--muted); }
+  .sub-menu a { padding: 12px 14px; font-size: 1.05rem; font-weight: 400; color: var(--muted); }
+  body.nav-open { overflow: hidden; } /* 開いている間は背面をスクロールさせない */
 }
 
 /* ---------- 5. Hero・Page hero ---------- */
