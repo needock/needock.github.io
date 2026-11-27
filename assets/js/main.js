@@ -55,7 +55,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!els.length || reduce || !('IntersectionObserver' in window)) return; // 対象外の環境は全文をそのまま表示
 
-  var SPEED = 60;          // 1文字あたりのミリ秒
+  var SPEED = 40;          // 1文字あたりのミリ秒
 
   // 文字を1つずつ span に分ける。<br> などの要素はそのまま残す
   function split(node, out) {

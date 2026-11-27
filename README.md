@@ -4,28 +4,27 @@
 
 ## 構成
 
-トップ（`index.html`）と `404.html` 以外のページは `pages/` に、CSS・JS・画像は `assets/` にまとめています。`index.html` と `404.html` は公開サービスの仕様上、ルートに置く必要があります。
+ページは種類ごとのフォルダに、CSS・JS・画像は `assets/` にまとめています。URLはフォルダの場所そのものです（GitHub Pagesはフォルダ構成がそのままURLになります）。
 
-各ページはフォルダの中の `index.html` です（例：`pages/service/index.html`）。公開後は `/pages/service/` でも `/pages/service/index.html` でも開けます。サイト内のリンクは `pages/service/` のようにフォルダまでで書いています（公開時のURLがきれいになるため）。ダブルクリックで開いた場合は、`assets/js/main.js` がリンクに `index.html` を自動で補います。
+各ページはフォルダの中の `index.html` です（例：`service/index.html` → `/service/`）。サイト内のリンクは `service/` のようにフォルダまでで書いています。ダブルクリックで開いた場合は、`assets/js/main.js` がリンクに `index.html` を自動で補います。
 
 ```
-index.html                        /                        トップ（写真ヒーロー・ニュース・事業カード3枚）
-404.html                                                   Not Found（存在しないURLで表示）
-pages/                            トップ以外のページ
-  service/index.html              /pages/service/          事業内容（リード文＋3事業、システム開発は参画実績の表付き）
-  company/message/index.html      /pages/company/message/  代表メッセージ
-  company/profile/index.html      /pages/company/profile/  会社概要
-  contact/index.html              /pages/contact/          お問い合わせ（メールリンク）
-assets/                           ページ以外の素材
-  css/style.css                   全ページ共通のスタイル（先頭に目次あり）
-  js/main.js                      ナビの開閉（スマホのメニュー／企業情報のサブメニュー）、見出しのタイプライター
-  images/                         写真（現在は仮画像）
+index.html                  /                  トップ（写真ヒーロー・ニュース・事業カード3枚）
+404.html                                       Not Found（存在しないURLで表示）
+service/index.html          /service/          事業内容（リード文＋3事業、システム開発は参画実績の表付き）
+company/message/index.html  /company/message/  代表メッセージ
+company/profile/index.html  /company/profile/  会社概要
+contact/index.html          /contact/          お問い合わせ（メールリンク）
+assets/                     ページ以外の素材
+  css/style.css             全ページ共通のスタイル（先頭に目次あり）
+  js/main.js                ナビの開閉、見出しのタイプライター、ローカル表示時のリンク補完
+  images/                   写真（現在は仮画像）
 favicon.svg
 robots.txt / sitemap.xml
 ```
 
-- `/pages/` と `/pages/company/` だけのページはありません（企業情報はナビのグループ名）。
-- ページ間のリンクと画像・CSS・JSへのパスは、ページの深さに合わせた相対パスです（例：`pages/company/message/` からは `../../../assets/css/style.css`）。公開先のドメインやフォルダに関係なく動きます。
+- `/company/` だけのページはありません（企業情報はナビのグループ名）。
+- ページ間のリンクと画像・CSS・JSへのパスは、ページの深さに合わせた相対パスです（例：`company/message/` からは `../../assets/css/style.css`）。
 - `404.html` だけは、どのURLで表示されても崩れないよう、サイトのルートからのパス（`/assets/...`）にしています。そのため、`https://example.github.io/needock/` のようにサブフォルダに公開する場合は、404.html のパスに `/needock` を足す必要があります。
 
 ナビゲーション：企業情報（代表メッセージ・会社概要）／事業内容／お問い合わせ
@@ -57,7 +56,7 @@ robots.txt / sitemap.xml
 - `datetime` は `YYYY-MM-DD`、表示は `YYYY年MM月DD日`
 - カテゴリは現在「お知らせ」「SNS」「事業」「会社情報」
 
-### 参画実績を追加する（事業内容：pages/service/index.html）
+### 参画実績を追加する（事業内容：service/index.html）
 
 システム開発の表に1行追加します。システムが複数ある場合は `<br>` で区切ります。
 
@@ -67,7 +66,7 @@ robots.txt / sitemap.xml
 
 ### ページを追加する
 
-1. `pages/` の中に新しいフォルダを作り、その中に `index.html` を置きます（例：`pages/recruit/index.html` → `/pages/recruit/`）。既存ページをコピーすると早いです。
+1. 新しいフォルダを作り、その中に `index.html` を置きます（例：`recruit/index.html` → `/recruit/`）。既存ページをコピーすると早いです。
 2. コピーしたページは深さが同じなら、CSS・JS・画像・リンクの相対パス（`../` の数）はそのまま使えます。深さが違う場合は `../` の数を合わせてください。
 3. ヘッダー・フッターは各HTMLに直接書いています。リンクを追加するときは、全HTMLのヘッダーとフッター、`sitemap.xml` を同じように直してください。
 4. 現在のページの項目には `<li class="is-current">` と `aria-current="page"` を付けます。
@@ -79,7 +78,7 @@ HTML内の `TODO` コメントを検索してください。
 - [ ] トップのキャッチコピー・説明文、事業内容のリード文、代表メッセージ本文（仮置き）
 - [ ] 会社情報の所在地（番地の○○）
 - [ ] 代表メッセージの代表者名（【代表者名】）
-- [ ] 問い合わせメールアドレス `info@example.com`（pages/contact/index.html の2か所）
+- [ ] 問い合わせメールアドレス `info@example.com`（contact/index.html の2か所）
 - [x] 公開URL `https://needock.github.io`（全HTMLの canonical / og:url、robots.txt、sitemap.xml）。独自ドメインにする場合はここを置き換える
 - [ ] 写真の差し替え（下記）
 - [ ] OGP画像 `ogp.png`（1200×630）を作成し、各HTMLの `og:image` のコメントを外す
