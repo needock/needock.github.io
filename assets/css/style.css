@@ -80,10 +80,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 3. Layout ---------- */
 .container { width: min(100% - var(--gutter), var(--max)); margin-inline: auto; }
 
-.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section { padding: clamp(50px, 9vw, 112px) 0; }
 .section.alt { background: var(--bg-2); border-block: 1px solid var(--border); }
 
-.section-head { margin-bottom: 44px; max-width: 40em; }
+.section-head { margin-bottom: 32px; max-width: 40em; }
 .section-head h2,
 .svc-lead { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; } /* セクション見出し（事業内容のリード文も同じ大きさ） */
 
@@ -132,22 +132,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ハンバーガーボタン（スマホのみ表示） */
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border: 0; border-radius: 10px;
+  width: 48px; height: 48px; margin-right: -8px; border: 0; border-radius: 10px;
   background: #fff; color: var(--text); cursor: pointer;
 }
 .nav-toggle span,
 .nav-toggle span::before,
 .nav-toggle span::after {
-  display: block; position: relative; width: 18px; height: 2px;
+  display: block; position: relative; width: 26px; height: 2px;
   background: currentColor; transition: transform .2s;
 }
 .nav-toggle span::before,
 .nav-toggle span::after { content: ""; position: absolute; left: 0; }
-.nav-toggle span::before { top: -6px; }
-.nav-toggle span::after { top: 6px; }
+.nav-toggle span::before { top: -8px; }
+.nav-toggle span::after { top: 8px; }
 .nav-toggle[aria-expanded="true"] span { background: transparent; }
-.nav-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+.nav-toggle[aria-expanded="true"] span::before { transform: translateY(8px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after { transform: translateY(-8px) rotate(-45deg); }
 
 /* PC：横並び＋サブメニューはヘッダー下に全幅で表示 */
 @media (min-width: 761px) {
@@ -262,7 +262,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- 6. Components ---------- */
 /* 事業カード（トップ：写真・タイトル・補足を3列） */
-.svc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; } /* 見出しとの間を広めに（見出し側の44pxと重なり、64pxになる） */
+.svc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; } /* 見出しとの間を広めに（見出し側の32pxと重なり、48pxになる） */
 .svc-card { display: block; color: var(--text); }
 .svc-card:hover { text-decoration: none; }
 .svc-card img {
@@ -273,7 +273,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .svc-card:hover .svc-title { text-decoration: underline; }
 .svc-sub { display: block; margin-top: 6px; color: var(--muted); font-size: .92rem; }
 @media (max-width: 760px) {
-  .svc-cards { grid-template-columns: 1fr; gap: 32px; }
+  .svc-cards { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
 }
 
 /* チェック付きリスト */
@@ -336,7 +336,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .svc-details { padding-bottom: clamp(64px, 9vw, 112px); }
 .svc-detail { padding: clamp(40px, 5vw, 64px) 0; }
 .svc-detail p { margin-bottom: 0; }  /* 一文ずつの段落を、通常の段落内の行と同じ間隔で並べる */
-.svc-detail .section-head { margin-bottom: 24px; }  /* 見出しと文の間 */
+.svc-detail .section-head { margin-bottom: 18px; }  /* 見出しと文の間 */
+@media (max-width: 760px) {
+  .section-head { margin-bottom: 22px; }             /* スマホは見出し下を狭く */
+  .svc-detail .section-head { margin-bottom: 12px; }
+}
 .svc-detail .info-table,
 .svc-banner { margin-top: 50px; }  /* 文と表・画像の間 */
 .svc-banner { width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; background: var(--bg-tint); }
