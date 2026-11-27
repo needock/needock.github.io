@@ -19,6 +19,7 @@
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-open', open);
   }
   function setSub(li, open) {
     li.classList.toggle('is-open', open);
@@ -42,8 +43,14 @@
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.has-sub')) closeSubs();
-    if (nav && e.target.closest('#global-nav a')) setNav(false);
+    if (!nav || !nav.classList.contains('is-open')) return;
+    // スマホのメニュー：リンクを押したら閉じて移動。×（ボタン）と企業情報の開閉以外の場所を押しても閉じる
+    if (e.target.closest('#global-nav a')) { setNav(false); return; }
+    if (!e.target.closest('a, .nav-parent, .nav-toggle')) setNav(false);
   });
+  // PC幅に戻ったらメニューの状態を解除
+  var mq = window.matchMedia && window.matchMedia('(min-width: 761px)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) setNav(false); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeSubs(); setNav(false); }
   });
@@ -55,7 +62,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!els.length || reduce || !('IntersectionObserver' in window)) return; // 対象外の環境は全文をそのまま表示
 
-  var SPEED = 30;          // 1文字あたりのミリ秒
+  var SPEED = 80;          // 1文字あたりのミリ秒
 
   // 文字を1つずつ span に分ける。<br> などの要素はそのまま残す
   function split(node, out) {
