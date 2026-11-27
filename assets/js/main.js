@@ -116,11 +116,3 @@
 
   els.forEach(function (el) { prepare(el); io.observe(el); });
 })();
-
-// トップの背景動画：動きを減らす設定の環境では再生せず、静止画のままにする
-(function () {
-  var v = document.querySelector('.hero-video');
-  if (v && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.pause(); v.removeAttribute('autoplay'); v.querySelectorAll('source').forEach(function (s) { s.remove(); }); v.load();
-  }
-})();
