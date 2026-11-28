@@ -80,7 +80,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 3. Layout ---------- */
 .container { width: min(100% - var(--gutter), var(--max)); margin-inline: auto; }
 
-.section { padding: clamp(50px, 9vw, 112px) 0; }
+.section { padding: clamp(50px, 7vw, 88px) 0; } /* PCは最大88px、スマホは50px */
 .section.alt { background: var(--bg-2); border-block: 1px solid var(--border); }
 
 .section-head { margin-bottom: 32px; max-width: 40em; }
@@ -303,17 +303,38 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-primary:hover { background: var(--navy-dark); }
 
 /* ニュース */
+.news-tabs { /* 横いっぱいに等分したタブ。選択中は背景と同じ色で、上に色の線 */
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  margin-bottom: 8px;
+}
+.news-tabs button {
+  position: relative; min-height: 88px; padding: 12px 16px;
+  background: #eceff4; border: 1px solid var(--border); border-left-width: 0;
+  cursor: pointer; color: var(--text); font: inherit; font-weight: 700; line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.news-tabs button:first-child { border-left-width: 1px; }
+.news-tabs button::before { /* 選択中のタブの上の線 */
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
+  background: var(--accent); opacity: 0;
+}
+.news-tabs button[aria-selected="true"] { background: var(--bg); border-top-color: transparent; border-bottom-color: transparent; }
+.news-tabs button[aria-selected="true"]:first-child { border-left-color: transparent; }
+.news-tabs button[aria-selected="true"]::before { opacity: 1; }
+.news-empty { margin: 0; padding: 24px 0; color: var(--muted); }
 .news li {
   display: grid; grid-template-columns: 150px 110px 1fr; align-items: center; gap: 24px;
   padding: 24px 0; border-bottom: 1px solid var(--border);
 }
+.news li[hidden] { display: none; }
 .news time { color: var(--text); font-variant-numeric: tabular-nums; }
 .news-cat {
   display: block; padding: 4px 8px; text-align: center;
   background: var(--accent-soft); color: var(--accent);
-  font-size: .78rem; font-weight: 600; line-height: 1.6;
+  font-size: .78rem; font-weight: 600; line-height: 1.6; white-space: nowrap;
 }
 @media (max-width: 560px) {
+  .news-tabs button { min-height: 64px; padding: 8px 6px; font-size: .88rem; word-break: keep-all; } /* 「すべての／ニュース」で改行 */
   .news li { grid-template-columns: auto 1fr; gap: 8px 12px; padding: 20px 0; }
   .news-cat { justify-self: start; min-width: 80px; }
   .news-title { grid-column: 1 / -1; }

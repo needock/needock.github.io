@@ -116,3 +116,30 @@
 
   els.forEach(function (el) { prepare(el); io.observe(el); });
 })();
+
+// ニュースのタブ：選んだ種類（ラベルの文字）だけを表示する
+(function () {
+  var tabs = document.querySelectorAll('.news-tabs [role="tab"]');
+  if (!tabs.length) return;
+  var items = document.querySelectorAll('.news li');
+  var empty = document.querySelector('.news-empty');
+  function show(tab) {
+    var f = tab.getAttribute('data-filter'), n = 0;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); t.tabIndex = t === tab ? 0 : -1; });
+    items.forEach(function (li) {
+      var c = li.querySelector('.news-cat');
+      var hit = f === 'all' || (c && c.textContent.trim() === f);
+      li.hidden = !hit; if (hit) n++;
+    });
+    if (empty) empty.hidden = n > 0;
+  }
+  tabs.forEach(function (t, i) {
+    t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) { // ←→キーで隣のタブへ
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var next = tabs[(i + d + tabs.length) % tabs.length]; next.focus(); show(next); e.preventDefault();
+    });
+  });
+})();

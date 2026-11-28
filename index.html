@@ -57,19 +57,26 @@
   </div>
 </section>
 
-<section class="section alt" aria-labelledby="news-title">
+<section class="section news-section" aria-labelledby="news-title">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">News</span>
       <h2 id="news-title" data-typewriter>ニュース</h2>
     </div>
-    <!-- ニュースは手動更新。新しいものを上に追加 -->
+    <!-- 種類で絞り込むタブ。data-filter はラベル（news-cat）の文字と同じにする -->
+    <div class="news-tabs" role="tablist" aria-label="ニュースの種類">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">すべての<wbr>ニュース</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="お知らせ">お知らせ</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="プレスリリース">プレスリリース</button>
+    </div>
+    <!-- ニュースは手動更新。新しいものを上に追加。ラベルは「お知らせ」か「プレスリリース」 -->
     <ul class="news">
       <li><time datetime="2026-12-01">2026年12月01日</time><span class="news-cat">お知らせ</span><span class="news-title">コーポレートサイトを公開しました。</span></li>
-      <li><time datetime="2026-11-15">2026年11月15日</time><span class="news-cat">SNS</span><span class="news-title">SNSアカウントのフォロワー数が1万人を突破しました。</span></li>
-      <li><time datetime="2026-10-01">2026年10月01日</time><span class="news-cat">事業</span><span class="news-title">「エンジニア倶楽部」を開設しました。</span></li>
-      <li><time datetime="2026-08-01">2026年08月01日</time><span class="news-cat">会社情報</span><span class="news-title">東京都練馬区を拠点に、屋号「Needock」として事業を開始しました。</span></li>
+      <li><time datetime="2026-11-15">2026年11月15日</time><span class="news-cat">プレスリリース</span><span class="news-title">SNSアカウントのフォロワー数が1万人を突破しました。</span></li>
+      <li><time datetime="2026-10-01">2026年10月01日</time><span class="news-cat">プレスリリース</span><span class="news-title">「エンジニア倶楽部」を開設しました。</span></li>
+      <li><time datetime="2026-08-01">2026年08月01日</time><span class="news-cat">お知らせ</span><span class="news-title">東京都練馬区を拠点に、屋号「Needock」として事業を開始しました。</span></li>
     </ul>
+    <p class="news-empty" hidden>現在、該当するニュースはありません。</p>
   </div>
 </section>
 
