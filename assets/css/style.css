@@ -251,7 +251,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* 下層ページの見出し */
 .page-hero {
-  padding: clamp(52px, 8vw, 88px) 0;
+  padding: clamp(28px, 6vw, 68px) 0; /* PCは最大68px、スマホは28px */
   background: var(--bg-tint);
   border-bottom: 1px solid var(--border);
 }
