@@ -1,4 +1,4 @@
-// Needock - ナビゲーション（モバイルメニュー開閉／企業情報サブメニュー）、見出しのタイプライター
+// Needock - ナビゲーション（スマホのメニュー開閉／企業情報サブメニュー）、見出しのタイプライター、ニュースのタブ
 (function () {
   // ファイルを直接開いた場合（file://）は、フォルダ止まりのリンクに index.html を補う
   if (location.protocol === 'file:') {
@@ -6,7 +6,7 @@
       var h = a.getAttribute('href');
       if (/^(https?:|mailto:|#)/.test(h)) return;
       var m = h.match(/^([^#]*\/|\.\/?)?(#.*)?$/);
-      if (m && (m[1] || '') !== '' ) a.setAttribute('href', m[1].replace(/\/?$/, '/') + 'index.html' + (m[2] || ''));
+      if (m && m[1]) a.setAttribute('href', m[1].replace(/\/?$/, '/') + 'index.html' + (m[2] || ''));
     });
   }
 

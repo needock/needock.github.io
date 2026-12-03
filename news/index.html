@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ニュース | Needock</title>
+  <meta name="description" content="Needockからのお知らせ・プレスリリースの一覧です。">
+  <meta name="theme-color" content="#14305e">
+  <link rel="canonical" href="https://needock.github.io/news/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Needock">
+  <meta property="og:title" content="ニュース | Needock">
+  <meta property="og:description" content="Needockからのお知らせ・プレスリリースの一覧です。">
+  <meta property="og:url" content="https://needock.github.io/news/">
+  <!-- TODO: OGP画像(1200x630)を用意したら有効化 -->
+  <!-- <meta property="og:image" content="https://needock.github.io/ogp.png"> -->
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://needock.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ニュース", "item": "https://needock.github.io/news/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../" aria-label="Needock ホーム"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#14305e"/><path d="M10 23V9l12 14V9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Needock</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く"><span></span></button>
+    <nav class="nav" id="global-nav" aria-label="グローバルナビゲーション">
+      <ul class="nav-list">
+        <li class="has-sub">
+          <button class="nav-parent" type="button" aria-expanded="false" aria-controls="sub-company">企業情報<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sub-wrap" id="sub-company">
+            <div class="sub-inner">
+              <ul class="sub-menu">
+                <li><a href="../company/message/">代表メッセージ</a></li>
+                <li><a href="../company/profile/">会社概要</a></li>
+              </ul>
+            </div>
+          </div>
+        </li><li><a href="../service/">事業内容</a></li><li class="is-current"><a href="../news/" aria-current="page">ニュース</a></li><li><a href="../contact/">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <div class="container">
+    <ol>
+      <li><a href="../">ホーム</a></li>
+      <li aria-current="page">ニュース</li>
+    </ol>
+  </div>
+</nav>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">News</span>
+    <h1>ニュース</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- 種類で絞り込むタブ。data-filter はラベル（news-cat）の文字と同じにする -->
+    <div class="news-tabs news-tabs--line" role="tablist" aria-label="ニュースの種類">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">すべての<wbr>ニュース</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="お知らせ">お知らせ</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="プレスリリース">プレスリリース</button>
+    </div>
+    <!-- ニュースは手動更新。新しいものを上に追加。ラベルは「お知らせ」か「プレスリリース」 -->
+    <ul class="news">
+      <li><time datetime="2026-12-01">2026年12月01日</time><span class="news-cat">お知らせ</span><span class="news-title">コーポレートサイトを公開しました。</span></li>
+      <li><time datetime="2026-11-15">2026年11月15日</time><span class="news-cat">プレスリリース</span><span class="news-title">SNSアカウントのフォロワー数が1万人を突破しました。</span></li>
+      <li><time datetime="2026-10-01">2026年10月01日</time><span class="news-cat">プレスリリース</span><span class="news-title">「エンジニア倶楽部」を開設しました。</span></li>
+      <li><time datetime="2026-08-01">2026年08月01日</time><span class="news-cat">お知らせ</span><span class="news-title">東京都練馬区を拠点に、屋号「Needock」として事業を開始しました。</span></li>
+    </ul>
+    <p class="news-empty" hidden>現在、該当するニュースはありません。</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-main">
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <div class="footer-col">
+        <p class="footer-head">企業情報</p>
+        <ul>
+          <li><a href="../company/message/">代表メッセージ</a></li>
+          <li><a href="../company/profile/">会社概要</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head"><a href="../service/">事業内容</a></p>
+        <ul>
+          <li><a href="../service/#development">システム開発</a></li>
+          <li><a href="../service/#talent">IT人材マッチング</a></li>
+          <li><a href="../service/#sns">SNS運用</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head"><a href="../news/">ニュース</a></p>
+        <ul>
+          <li><a href="../news/">ニュース一覧</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head"><a href="../contact/">お問い合わせ</a></p>
+        <ul>
+          <li><a href="../contact/">メールでのお問い合わせ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="copyright">&copy; 2026 Needock. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

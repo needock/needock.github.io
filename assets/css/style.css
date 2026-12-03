@@ -7,9 +7,9 @@
    1. Tokens（色・サイズの変数）
    2. Base（リセット・要素の初期値）
    3. Layout（container / section）
-   4. Header・Navigation
+   4. Header・Navigation・パンくずリスト
    5. Hero（トップ）・Page hero（下層ページ）
-   6. Components（事業カード / リスト / ボタン / ニュース / 会社情報の表）
+   6. Components（事業カード / リスト / ボタン / ニュース・タブ / 表）
    7. Pages（事業内容 / 代表メッセージ / お問い合わせ / 404）
    8. Footer
    9. Effects（タイプライター）
@@ -23,6 +23,8 @@
   --bg-tint: #eef3fa;          /* 下層ページ見出し */
   --border: #e3e8ef;
   --border-soft: #d5dce7;      /* サブメニューの区切り線 */
+  --tab-bg: #eceff4;           /* 選ばれていないタブ（トップのニュース） */
+  --tab-line: #b8c2d6;         /* 下線タイプのタブの細線（ニュースページ） */
   --text: #0f172a;
   --muted: #586174;
   --navy: #14305e;
@@ -77,13 +79,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .skip-link:focus { left: 8px; }
 
+/* タップ時の青い点滅を出さない（ナビ・タブ） */
+.nav a, .nav-parent, .nav-toggle, .news-tabs button { -webkit-tap-highlight-color: transparent; }
+
 /* ---------- 3. Layout ---------- */
 .container { width: min(100% - var(--gutter), var(--max)); margin-inline: auto; }
 
 .section { padding: clamp(50px, 7vw, 88px) 0; } /* PCは最大88px、スマホは50px */
-.section.alt { background: var(--bg-2); border-block: 1px solid var(--border); }
 
 .section-head { margin-bottom: 32px; max-width: 40em; }
+@media (max-width: 760px) { .section-head { margin-bottom: 22px; } } /* スマホは見出し下を狭く */
 .section-head h2,
 .svc-lead { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; } /* セクション見出し（事業内容のリード文も同じ大きさ） */
 
@@ -98,7 +103,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   height: var(--header-h);
-  background: #fff;
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
@@ -121,7 +126,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav a:hover,
 .nav-parent:hover { color: var(--text); text-decoration: none; }
 .nav-parent { background: none; border: 0; cursor: pointer; }
-.nav a, .nav-parent, .nav-toggle { -webkit-tap-highlight-color: transparent; } /* タップ時の青い点滅を出さない */
 .nav-parent svg { width: 12px; height: 12px; transition: transform .2s; }
 .nav-parent[aria-expanded="true"] svg { transform: rotate(180deg); }
 
@@ -133,7 +137,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
   width: 48px; height: 48px; margin-right: -8px; border: 0; border-radius: 10px;
-  background: #fff; color: var(--text); cursor: pointer;
+  background: var(--bg); color: var(--text); cursor: pointer;
 }
 .nav-toggle span,
 .nav-toggle span::before,
@@ -209,7 +213,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .nav {
     display: none;
     position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
-    background: #fff;
+    background: var(--bg);
     overflow-y: auto; overscroll-behavior: contain;
   }
   .nav.is-open { display: block; }
@@ -221,6 +225,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .sub-menu a { padding: 12px 14px; font-size: 1.05rem; font-weight: 400; color: var(--muted); }
   body.nav-open { overflow: hidden; } /* 開いている間は背面をスクロールさせない */
 }
+
+/* パンくずリスト（ナビの下） */
+.breadcrumb { background: var(--bg); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.breadcrumb ol {
+  display: flex; align-items: center; padding: 12px 0;
+  overflow-x: auto; white-space: nowrap; scrollbar-width: none; /* 長いときは横にスクロール */
+}
+.breadcrumb ol::-webkit-scrollbar { display: none; }
+.breadcrumb li { display: flex; align-items: center; color: var(--muted); }
+.breadcrumb li + li::before { /* 区切りの「›」 */
+  content: ""; width: 6px; height: 6px; margin: 0 12px 0 10px;
+  border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .6;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+.breadcrumb [aria-current="page"] { color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .breadcrumb ol { padding: 10px 0; } }
 
 /* ---------- 5. Hero・Page hero ---------- */
 /* トップ：写真＋紺の半透明 */
@@ -250,24 +272,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* 下層ページの見出し */
-/* パンくずリスト（ナビの下） */
-.breadcrumb { background: var(--bg); border-bottom: 1px solid var(--border); font-size: .82rem; }
-.breadcrumb ol {
-  display: flex; align-items: center; margin: 0; padding: 12px 0; list-style: none;
-  overflow-x: auto; white-space: nowrap; scrollbar-width: none; /* 長いときは横にスクロール */
-}
-.breadcrumb ol::-webkit-scrollbar { display: none; }
-.breadcrumb li { display: flex; align-items: center; color: var(--muted); }
-.breadcrumb li + li::before { /* 区切りの「›」 */
-  content: ""; width: 6px; height: 6px; margin: 0 12px 0 10px;
-  border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
-  transform: rotate(45deg); opacity: .6;
-}
-.breadcrumb a { color: var(--muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
-.breadcrumb [aria-current="page"] { color: var(--text); font-weight: 600; }
-@media (max-width: 760px) { .breadcrumb ol { padding: 10px 0; } }
-
 .page-hero {
   padding: clamp(28px, 6vw, 68px) 0; /* PCは最大68px、スマホは28px */
   background: var(--bg-tint);
@@ -314,22 +318,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: inline-flex; align-items: center; gap: 8px;
   padding: 13px 28px; border: 1px solid transparent; border-radius: 6px;
   font-size: .98rem; font-weight: 700;
-  transition: transform .15s, background .15s;
+  transition: background .15s;
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:hover { text-decoration: none; }
 .btn-primary { background: var(--navy); color: #fff; }
 .btn-primary:hover { background: var(--navy-dark); }
+/* 丸みのある横長ボタン：文字は中央、右端に丸いアイコン（トップの「ニュース一覧へ」） */
+.btn-pill {
+  position: relative; justify-content: center;
+  min-width: min(300px, 100%); min-height: 56px; padding: 12px 64px;
+  border-radius: 999px;
+}
+.btn-icon {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; color: var(--navy);
+}
+.btn-icon svg { width: 14px; height: 14px; }
+.btn-primary:hover .btn-icon { color: var(--navy-dark); }
 
 /* ニュース */
-.news-tabs { /* 横いっぱいに等分したタブ。選択中は背景と同じ色で、上に色の線 */
+/* タブ（共通の動きは main.js）。トップ＝箱型：横いっぱいに等分、選択中は背景と同じ色で上に線 */
+.news-tabs {
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
   margin-bottom: 8px;
 }
 .news-tabs button {
   position: relative; min-height: 88px; padding: 12px 16px;
-  background: #eceff4; border: 1px solid var(--border); border-left-width: 0;
+  background: var(--tab-bg); border: 1px solid var(--border); border-left-width: 0;
   cursor: pointer; color: var(--text); font: inherit; font-weight: 700; line-height: 1.5;
-  -webkit-tap-highlight-color: transparent;
 }
 .news-tabs button:first-child { border-left-width: 1px; }
 .news-tabs button::before { /* 選択中のタブの上の線 */
@@ -340,6 +358,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .news-tabs button[aria-selected="true"]:first-child { border-left-color: transparent; }
 .news-tabs button[aria-selected="true"]::before { opacity: 1; }
 .news-empty { margin: 0; padding: 24px 0; color: var(--muted); }
+.news-more { margin: 56px 0 0; text-align: center; } /* トップ：ニュース一覧へのボタン */
+/* ニュースページのタブ：下線タイプ（選択中は太字＋太い紺の線） */
+.news-tabs--line { gap: 2px; margin-bottom: 16px; }
+.news-tabs--line button,
+.news-tabs--line button:first-child {
+  min-height: 0; padding: 24px 12px 22px;
+  background: none; border: 0; border-bottom: 1px solid var(--tab-line);
+  color: var(--navy); font-weight: 400;
+}
+.news-tabs--line button::before { display: none; }
+.news-tabs--line button::after { /* 選択中の太い線 */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 5px;
+  background: var(--navy); opacity: 0;
+}
+.news-tabs--line button:hover { color: var(--accent); }
+.news-tabs--line button[aria-selected="true"] { background: none; color: var(--navy); font-weight: 700; }
+.news-tabs--line button[aria-selected="true"]::after { opacity: 1; }
 .news li {
   display: grid; grid-template-columns: 150px 110px 1fr; align-items: center; gap: 24px;
   padding: 24px 0; border-bottom: 1px solid var(--border);
@@ -353,6 +388,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 560px) {
   .news-tabs button { min-height: 64px; padding: 8px 6px; font-size: .88rem; word-break: keep-all; } /* 「すべての／ニュース」で改行 */
+  .news-tabs--line button, .news-tabs--line button:first-child { padding: 16px 4px 14px; }
   .news li { grid-template-columns: auto 1fr; gap: 8px 12px; padding: 20px 0; }
   .news-cat { justify-self: start; min-width: 80px; }
   .news-title { grid-column: 1 / -1; }
@@ -364,7 +400,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .info-table td { padding: 22px 32px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .info-table th {
   width: 25%; padding-left: 24px; border-right: 1px solid var(--border);
-  background: var(--bg-2); color: var(--muted); font-weight: 600; white-space: nowrap;
+  background: var(--bg-2); color: var(--text); font-weight: 600; white-space: nowrap;
 }
 @media (max-width: 560px) {
   .info-table th,
@@ -383,10 +419,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .svc-detail { padding: clamp(40px, 5vw, 64px) 0; }
 .svc-detail p { margin-bottom: 0; }  /* 一文ずつの段落を、通常の段落内の行と同じ間隔で並べる */
 .svc-detail .section-head { margin-bottom: 18px; }  /* 見出しと文の間 */
-@media (max-width: 760px) {
-  .section-head { margin-bottom: 22px; }             /* スマホは見出し下を狭く */
-  .svc-detail .section-head { margin-bottom: 12px; }
-}
+@media (max-width: 760px) { .svc-detail .section-head { margin-bottom: 12px; } }
 .svc-detail .info-table,
 .svc-banner { margin-top: 50px; }  /* 文と表・画像の間 */
 .svc-banner { width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; background: var(--bg-tint); }
@@ -433,7 +466,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-footer a:hover { color: #fff; }
 
 .footer-main { padding: clamp(48px, 7vw, 80px) 0 clamp(40px, 6vw, 64px); }
-.footer-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.footer-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .footer-head {
   margin: 0 0 16px; padding-left: 12px; border-left: 3px solid var(--on-navy-line); /* 文字開始位置 = 3px + 12px */
   color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.3;
