@@ -250,6 +250,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* 下層ページの見出し */
+/* パンくずリスト（ナビの下） */
+.breadcrumb { background: var(--bg); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.breadcrumb ol {
+  display: flex; align-items: center; margin: 0; padding: 12px 0; list-style: none;
+  overflow-x: auto; white-space: nowrap; scrollbar-width: none; /* 長いときは横にスクロール */
+}
+.breadcrumb ol::-webkit-scrollbar { display: none; }
+.breadcrumb li { display: flex; align-items: center; color: var(--muted); }
+.breadcrumb li + li::before { /* 区切りの「›」 */
+  content: ""; width: 6px; height: 6px; margin: 0 12px 0 10px;
+  border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .6;
+}
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+.breadcrumb [aria-current="page"] { color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .breadcrumb ol { padding: 10px 0; } }
+
 .page-hero {
   padding: clamp(28px, 6vw, 68px) 0; /* PCは最大68px、スマホは28px */
   background: var(--bg-tint);
